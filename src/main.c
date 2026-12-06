@@ -5,16 +5,66 @@
 #define WINDOW_HEIGHT 600
 
 
-struct Point
+typedef struct 
 {
     int x, y, z;
-};
+}Point;
 
-void render(const struct Point a, int* fb)
+Point pointList[] = {{500, 200, 1}, {500, 200, 10}};
+
+void black(int* fb){
+    for(int i = 0;i<WINDOW_WIDTH*WINDOW_HEIGHT;i++){
+        fb[i] = 0;
+    }
+}
+
+void putp_point(int* fb, const Point a)
 {
     if (a.x>0&&a.x<WINDOW_WIDTH&&a.y>0&&a.y<WINDOW_HEIGHT)
     {
-        fb[WINDOW_WIDTH*a.y+a.x] = 0xFFFFFF;
+        int x, y;
+        x = a.x/(a.z+1);
+        y = a.y/(a.z+1);
+        fb[WINDOW_WIDTH*y+x] = 0xFFFFFF;
+    }
+}
+
+
+void putp_xy(int* fb, int x, int y){
+    fb[y*WINDOW_WIDTH+x] = 0xFFFFFF;
+}
+
+void putl(int* fb, const Point a, int size){
+    if(a.x>0&&a.x<WINDOW_WIDTH&&a.y>0&&a.y<WINDOW_HEIGHT){
+        int x, y;
+        x = a.x/(a.z+1);
+        y = a.y/(a.z+1);
+        fb[y*WINDOW_WIDTH+x] = 0xFFFFFF;
+        
+        for(int i = 0;i<size;i++){
+            fb[(y+i)*WINDOW_WIDTH+x] = 0xFFFF; 
+        }
+
+    }
+}
+
+void keyboard(struct mfb_window *window, mfb_key key, mfb_key_mod keymod, bool is_pressed){
+    if(key==MFB_KB_KEY_LEFT){
+        for(int i = 0;i<sizeof(pointList);i++){
+            pointList[i].x--;
+        }
+    }else if(key==MFB_KB_KEY_RIGHT){
+        for(int i = 0;i<sizeof(pointList);i++){
+            pointList[i].x++;
+        }
+    }else if(key==MFB_KB_KEY_UP){
+        for(int i = 0;i<sizeof(pointList);i++){
+            pointList[i].y--;
+        }
+    }else if(key==MFB_KB_KEY_DOWN){
+        for(int i = 0;i<sizeof(pointList);i++){
+            pointList[i].y++;
+        }
     }
 }
 
@@ -25,11 +75,16 @@ int main(int argc, char** argv)
     if (window==NULL) return 0;
     uint32_t *buffer = malloc(WINDOW_WIDTH*WINDOW_HEIGHT*4);
 
+    mfb_set_keyboard_callback(window, keyboard);
+
     mfb_update_state state;
 
     do{
-
-
+        black(buffer);
+        for(int i = 0;i<sizeof(pointList);i++){
+            putl(buffer, pointList[i], 100);
+        }
+        
         //updating pixels
         state = mfb_update_ex(window, buffer, WINDOW_WIDTH, WINDOW_HEIGHT);
 
