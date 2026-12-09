@@ -4,42 +4,42 @@
 
 #include "structures.h"
 #include "bufmod.h"
+#include "add_shapes.h"
 
 #define WINDOW_WIDTH 800
 #define WINDOW_HEIGHT 600
 
-
-Point pointList[] = {{0, 200, 1}, {0, 200, 10}};
-
+Point temp[1000];
+PointList itmList = {1000, temp, 0};
 
 void keyboard(struct mfb_window *window, mfb_key key, mfb_key_mod keymod, bool is_pressed)
 {
     if (key == MFB_KB_KEY_LEFT)
     {
-        for (int i = 0; i < sizeof(pointList); i++)
+        for (int i = 0; i < sizeof(itmList.l); i++)
         {
-            pointList[i].x--;
+            itmList.l[i].x--;
         }
     }
     else if (key == MFB_KB_KEY_RIGHT)
     {
-        for (int i = 0; i < sizeof(pointList); i++)
+        for (int i = 0; i < sizeof(itmList.l); i++)
         {
-            pointList[i].x++;
+            itmList.l[i].x++;
         }
     }
     else if (key == MFB_KB_KEY_UP)
     {
-        for (int i = 0; i < sizeof(pointList); i++)
+        for (int i = 0; i < sizeof(itmList.l); i++)
         {
-            pointList[i].y--;
+            itmList.l[i].y--;
         }
     }
     else if (key == MFB_KB_KEY_DOWN)
     {
-        for (int i = 0; i < sizeof(pointList); i++)
+        for (int i = 0; i < sizeof(itmList.l); i++)
         {
-            pointList[i].y++;
+            itmList.l[i].y++;
         }
     }
 }
@@ -55,12 +55,14 @@ int main(int argc, char **argv)
 
     mfb_update_state state;
 
+    addCube(&itmList, 100, 100, 100, 10);
+
     do
     {
         black(buffer);
-        for (int i = 0; i < sizeof(pointList)/sizeof(pointList[0]); i++)
+        for (int i = 0; i < sizeof(itmList)/sizeof(itmList.l[0]); i++)
         {
-            putl(buffer, &pointList[i], 100);
+            putp(buffer, &itmList.l[i]);
         }
 
         // updating pixels

@@ -11,7 +11,7 @@ void black(int *fb)
     }
 }
 
-void putp_point(int *fb, Point *a)
+void putp(int *fb, const Point *a)
 {
     if (a->x > -winWidth / 2 && a->x < winWidth / 2 && a->y > -winHeight / 2 && a->y < winHeight / 2)
     {
@@ -22,7 +22,7 @@ void putp_point(int *fb, Point *a)
     }
 }
 
-void putp_xy(int *fb, int x, int y)
+void putxy(int *fb, int x, int y)
 {
     fb[y * winWidth + x] = 0xFFFFFF;
 }
