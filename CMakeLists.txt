@@ -5,6 +5,6 @@ add_subdirectory(dependencies/minifb)
 
 set(C_STANDARD 23)
 
-add_executable(3DEngine src/main.c)
+add_executable(3DEngine src/main.c src/bufmod.c)
 
 target_link_libraries(${PROJECT_NAME} minifb)

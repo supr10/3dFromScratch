@@ -2,58 +2,15 @@
 #include <stdio.h>
 #include <MiniFB.h>
 
+#include "structures.h"
+#include "bufmod.h"
+
 #define WINDOW_WIDTH 800
 #define WINDOW_HEIGHT 600
 
-typedef struct
-{
-    int x, y, z;
-} Point;
 
 Point pointList[] = {{0, 200, 1}, {0, 200, 10}};
 
-void black(int *fb)
-{
-    for (int i = 0; i < WINDOW_WIDTH * WINDOW_HEIGHT; i++)
-    {
-        fb[i] = 0;
-    }
-}
-
-void putp_point(int *fb, const Point *a)
-{
-    if (a->x > -WINDOW_WIDTH / 2 && a->x < WINDOW_WIDTH / 2 && a->y > -WINDOW_HEIGHT / 2 && a->y < WINDOW_HEIGHT / 2)
-    {
-        int x, y;
-        x = WINDOW_WIDTH / 2 + a->x / (a->z + 1);
-        y = WINDOW_HEIGHT / 2 + a->y / (a->z + 1);
-        fb[WINDOW_WIDTH * y + x] = 0xFFFFFF;
-    }
-}
-
-void putp_xy(int *fb, int x, int y)
-{
-    fb[y * WINDOW_WIDTH + x] = 0xFFFFFF;
-}
-
-void putl(int *fb, const Point *a, int size)
-{
-    
-    if (a->x > -(WINDOW_WIDTH / 2) && a->x < (WINDOW_WIDTH / 2) && a->y > -(WINDOW_HEIGHT / 2) && a->y < (WINDOW_HEIGHT / 2))
-    {
-        int x, y;
-        x = (WINDOW_WIDTH / 2) + (a->x / (a->z + 1));
-        y = (WINDOW_HEIGHT / 2) + (a->y / (a->z + 1));
-        
-
-        //printf("\nX: %d Y: %d", x, y);
-        for (int i = 0; i < size; i++)
-        {
-            //checked: all clean
-            fb[(y + i) * WINDOW_WIDTH + x] = 0xFFFFFF;
-        }
-    }
-}
 
 void keyboard(struct mfb_window *window, mfb_key key, mfb_key_mod keymod, bool is_pressed)
 {
